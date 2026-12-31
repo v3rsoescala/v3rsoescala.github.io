@@ -13,7 +13,9 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;background:#04702a;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}img{border-radius:26px}p{margin:0;max-width:320px}button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 22px;background:#fff;color:#04702a}[hidden]{display:none}</style>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<style>body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;background:#010603;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}img{border-radius:26px}body>*{animation:v .3s .5s both}@keyframes v{from{opacity:0}}p{margin:0;max-width:320px}button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 22px;background:#fff;color:#04702a}[hidden]{display:none}</style>
 </head>
 <body>
 <img src="icone-192.png" width="112" height="112" alt="V3rso Escala"><p id="msg" role="status">Abrindo…</p><button id="de" hidden>Tentar de novo</button>
@@ -35,7 +37,7 @@
   function busca() { return pede({ a: 'tela' }).then(function (t) { var j = JSON.parse(t); if (!j.ok || j.r.slice(0, 15).toUpperCase() !== '<!DOCTYPE HTML>') throw new Error('tela'); try { localStorage.setItem('v3_tela', j.r); } catch (e) { } return j.r; }); }
   function inicio() {
     var velha = guardada(), t0 = Date.now();
-    if (velha) { mostra(velha); busca().then(function (n) { if (n !== velha && Date.now() - t0 < 5000 && !sessionStorage.getItem('v3_novo')) { sessionStorage.setItem('v3_novo', '1'); location.reload(); } }).catch(function () { }); return; }
+    if (velha) { mostra(velha); busca().then(function (n) { if (n !== velha && Date.now() - t0 < 5000 && !sessionStorage.getItem('v3_novo')) { sessionStorage.setItem('v3_novo', '1'); sessionStorage.setItem('v3_pula', '1'); location.reload(); } }).catch(function () { }); return; }
     busca().then(mostra).catch(function (e) {
       document.getElementById('msg').textContent = e instanceof TypeError && navigator.onLine === false ? 'Sem conexão. Verifique a internet e tente de novo.' : 'O sistema não respondeu. Tente de novo em instantes ou avise o administrador.';
       var b = document.getElementById('de'); b.hidden = false; b.onclick = function () { location.reload(); };
